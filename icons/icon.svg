@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- Background -->
+  <rect width="192" height="192" rx="40" fill="#08080f"/>
+  <!-- Outer ring -->
+  <circle cx="96" cy="96" r="72" fill="none" stroke="#00d4ff" stroke-width="3" opacity="0.4"/>
+  <!-- Rocket body -->
+  <ellipse cx="96" cy="82" rx="18" ry="30" fill="#00d4ff"/>
+  <!-- Rocket nose -->
+  <path d="M78 72 Q96 40 114 72" fill="#00a0bf"/>
+  <!-- Rocket fins -->
+  <path d="M78 100 L65 118 L82 108" fill="#00d4ff" opacity="0.7"/>
+  <path d="M114 100 L127 118 L110 108" fill="#00d4ff" opacity="0.7"/>
+  <!-- Rocket window -->
+  <circle cx="96" cy="82" r="8" fill="#08080f"/>
+  <circle cx="96" cy="82" r="5" fill="#00d4ff" opacity="0.6"/>
+  <!-- Exhaust flame -->
+  <ellipse cx="96" cy="118" rx="8" ry="14" fill="#f59e0b" opacity="0.9"/>
+  <ellipse cx="96" cy="124" rx="5" ry="8" fill="#fbbf24"/>
+  <!-- Stars -->
+  <circle cx="40" cy="45" r="2" fill="#e2e8f0" opacity="0.6"/>
+  <circle cx="152" cy="55" r="2" fill="#e2e8f0" opacity="0.6"/>
+  <circle cx="35" cy="140" r="1.5" fill="#e2e8f0" opacity="0.4"/>
+  <circle cx="158" cy="135" r="1.5" fill="#e2e8f0" opacity="0.4"/>
+  <circle cx="55" cy="160" r="1.5" fill="#e2e8f0" opacity="0.5"/>
+  <circle cx="140" cy="165" r="2" fill="#e2e8f0" opacity="0.4"/>
+</svg>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CAT Rocky">
+  <meta name="theme-color" content="#08080f">
+  <title>CAT Prep — Rocky Mode</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── SIDEBAR (desktop) ── -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🚀</span>
+      <div class="logo-title">CAT Rocky</div>
+      <div class="logo-sub">Prep Tracker 2026</div>
+    </div>
+    <ul class="sidebar-nav">
+      <li class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">🏠</span> Dashboard
+      </li>
+      <li class="nav-item" data-section="varc">
+        <span class="nav-icon">📖</span> VARC
+      </li>
+      <li class="nav-item" data-section="qa">
+        <span class="nav-icon">📐</span> QA
+      </li>
+      <li class="nav-item" data-section="dilr">
+        <span class="nav-icon">🔢</span> DILR
+      </li>
+      <li class="nav-item" data-section="games">
+        <span class="nav-icon">⚡</span> Travel Games
+      </li>
+      <li class="nav-item" data-section="weekend">
+        <span class="nav-icon">📋</span> Weekend
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="exam-countdown">
+        <div class="days" id="sidebar-days">—</div>
+        <div class="label">days to CAT 2026</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main id="main">
+
+    <!-- ═══════════════════════════════════════════════════
+         DASHBOARD
+    ═══════════════════════════════════════════════════ -->
+    <section id="section-dashboard" class="section active">
+
+      <div class="flex items-center justify-between mb-12">
+        <div>
+          <h1 class="section-title">Mission Control</h1>
+          <p class="section-subtitle" id="dash-date">Loading...</p>
+        </div>
+        <div class="phase-badge" id="dash-phase">Phase 1</div>
+      </div>
+
+      <!-- Weekend banner -->
+      <div class="weekend-mode-banner" id="weekend-banner">
+        🎯 Weekend Mode — Extra hour for every subject today
+      </div>
+
+      <!-- Rocky quote -->
+      <div class="rocky-quote">
+        <div class="rq-label">📡 Rocky says:</div>
+        <div class="rq-text" id="rocky-quote-text">Loading...</div>
+      </div>
+
+      <!-- Today's tasks -->
+      <div class="label mb-8">Today's mission</div>
+      <div class="today-tasks">
+        <div class="task-card" id="task-varc" data-section="varc">
+          <span class="tc-icon">📖</span>
+          <div class="tc-label">VARC</div>
+          <div class="tc-title">Verbal & Reading</div>
+          <div class="tc-target" id="tc-varc-target">1 hour · Read article</div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 40 40">
+              <circle class="ring-bg" cx="20" cy="20" r="18"/>
+              <circle class="ring-fill violet" id="ring-varc" cx="20" cy="20" r="18"/>
+            </svg>
+            <span class="stat-label" id="ring-varc-label">—</span>
+          </div>
+        </div>
+        <div class="task-card" id="task-qa" data-section="qa">
+          <span class="tc-icon">📐</span>
+          <div class="tc-label">QA</div>
+          <div class="tc-title">Quantitative Aptitude</div>
+          <div class="tc-target" id="tc-qa-target">2 hours · 15 questions</div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 40 40">
+              <circle class="ring-bg" cx="20" cy="20" r="18"/>
+              <circle class="ring-fill amber" id="ring-qa" cx="20" cy="20" r="18"/>
+            </svg>
+            <span class="stat-label" id="ring-qa-label">0 / 15</span>
+          </div>
+        </div>
+        <div class="task-card" id="task-dilr" data-section="dilr">
+          <span class="tc-icon">🔢</span>
+          <div class="tc-label">DILR</div>
+          <div class="tc-title">Data & Reasoning</div>
+          <div class="tc-target" id="tc-dilr-target">1 hour · 2 sets</div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 40 40">
+              <circle class="ring-bg" cx="20" cy="20" r="18"/>
+              <circle class="ring-fill green" id="ring-dilr" cx="20" cy="20" r="18"/>
+            </svg>
+            <span class="stat-label" id="ring-dilr-label">0 / 2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streak + Stats -->
+      <div class="streak-banner">
+        <div class="streak-left">
+          <span class="streak-icon">🔥</span>
+          <div>
+            <div class="streak-num" id="streak-count">0</div>
+            <div class="streak-text">day streak</div>
+          </div>
+        </div>
+        <div class="streak-phase" id="streak-phase-txt">Phase 1 · Foundation</div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value amber" id="stat-qa-total">0</div>
+          <div class="stat-label">QA Qs this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value violet" id="stat-wpm">—</div>
+          <div class="stat-label">Avg WPM (last 7)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value green" id="stat-dilr-total">0</div>
+          <div class="stat-label">DILR sets today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value cyan" id="stat-days">—</div>
+          <div class="stat-label">Days to CAT</div>
+        </div>
+      </div>
+
+      <!-- Progress overview -->
+      <div class="card mt-16">
+        <div class="card-title">Overall Progress</div>
+        <div id="overall-progress">
+          <div class="mb-12">
+            <div class="flex justify-between mb-4">
+              <span class="stat-label" style="color:var(--amber)">QA Chapters</span>
+              <span class="stat-label" id="prog-qa-txt">0 / 36</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar amber" id="prog-qa" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="mb-12">
+            <div class="flex justify-between mb-4">
+              <span class="stat-label" style="color:var(--violet)">VARC Checklist</span>
+              <span class="stat-label" id="prog-varc-txt">0 / 45</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="prog-varc" style="width:0%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-4">
+              <span class="stat-label" style="color:var(--green)">DILR Chapters</span>
+              <span class="stat-label" id="prog-dilr-txt">0 / 22</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar green" id="prog-dilr" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Study heatmap -->
+      <div class="card mt-16">
+        <div class="card-title">Study History (last 90 days)</div>
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         VARC
+    ═══════════════════════════════════════════════════ -->
+    <section id="section-varc" class="section">
+      <h1 class="section-title">VARC</h1>
+      <p class="section-subtitle">Verbal Ability & Reading Comprehension — 1 hr weekdays, 2 hrs weekends</p>
+
+      <div class="tabs" id="varc-tabs">
+        <div class="tab active" data-tab="speed">📡 Reading Speed</div>
+        <div class="tab" data-tab="grammar">📝 Grammar</div>
+        <div class="tab" data-tab="va">🧩 Verbal Ability</div>
+        <div class="tab" data-tab="rc">📚 RC Exercises</div>
+      </div>
+
+      <!-- Speed Tab -->
+      <div id="varc-tab-speed" class="varc-tab">
+
+        <div class="card mb-16">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="wpm-display">
+                <div class="wpm-number" id="wpm-current">0</div>
+                <div class="wpm-unit">WPM avg</div>
+              </div>
+              <div class="wpm-target-bar">
+                <span class="wpm-target-label">Target: 300 WPM</span>
+                <div style="flex:1; max-width: 200px;">
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar cyan" id="wpm-prog-bar" style="width:0%"></div>
+                  </div>
+                </div>
+                <span class="wpm-target-label" id="wpm-gap-label">—</span>
+              </div>
+            </div>
+          </div>
+          <div id="wpm-unlocked" style="display:none">
+            <div class="unlock-badge">✅ RC Exercises Unlocked! You earned it.</div>
+          </div>
+        </div>
+
+        <!-- Add reading log -->
+        <div class="card mb-16">
+          <div class="card-title">Log Article Read</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Article Name / Title</label>
+              <input id="wpm-article" class="form-input" type="text" placeholder="e.g. The Economist — Climate">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Article URL (optional)</label>
+              <input id="wpm-url" class="form-input" type="url" placeholder="https://...">
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label">Word Count</label>
+              <input id="wpm-words" class="form-input" type="number" placeholder="e.g. 800" min="50">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Minutes</label>
+              <input id="wpm-mins" class="form-input" type="number" placeholder="4" min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Seconds</label>
+              <input id="wpm-secs" class="form-input" type="number" placeholder="30" min="0" max="59">
+            </div>
+          </div>
+          <div class="flex items-center gap-12 mt-8">
+            <div class="form-group" style="margin:0">
+              <div class="form-label">Calculated WPM</div>
+              <div style="font-size:22px; font-weight:800; color:var(--cyan)" id="wpm-preview">—</div>
+            </div>
+            <button class="btn btn-primary" id="wpm-log-btn">Log Entry</button>
+          </div>
+        </div>
+
+        <!-- WPM chart -->
+        <div class="chart-wrap mb-16">
+          <div class="card-title">WPM Progress</div>
+          <canvas id="wpm-chart"></canvas>
+        </div>
+
+        <!-- WPM history table -->
+        <div class="card">
+          <div class="card-title">Reading History</div>
+          <div id="wpm-table-wrap">
+            <div class="empty-state">
+              <div class="es-icon">📰</div>
+              <div class="es-text">No articles logged yet. Rocky is waiting for data.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Grammar Tab -->
+      <div id="varc-tab-grammar" class="varc-tab" style="display:none">
+        <div class="checklist-progress">
+          <div class="flex justify-between mb-4">
+            <span>Grammar Book Progress</span>
+            <span id="grammar-prog-txt">0 / 33</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar" id="grammar-prog-bar" style="width:0%"></div></div>
+        </div>
+        <div id="grammar-list"></div>
+      </div>
+
+      <!-- VA Tab -->
+      <div id="varc-tab-va" class="varc-tab" style="display:none">
+        <div class="checklist-progress">
+          <div class="flex justify-between mb-4">
+            <span>Verbal Ability Progress</span>
+            <span id="va-prog-txt">0 / 12</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar" id="va-prog-bar" style="width:0%"></div></div>
+        </div>
+        <div id="va-list"></div>
+      </div>
+
+      <!-- RC Tab -->
+      <div id="varc-tab-rc" class="varc-tab" style="display:none">
+        <div class="lock-overlay" id="rc-lock-wrap">
+          <div id="rc-list-inner">
+            <div class="checklist-progress">
+              <div class="flex justify-between mb-4">
+                <span>RC Book Progress</span>
+                <span id="rc-prog-txt">0 / 17</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar cyan" id="rc-prog-bar" style="width:0%"></div></div>
+            </div>
+            <div id="rc-list"></div>
+          </div>
+          <div class="lock-screen" id="rc-lock-screen">
+            <div class="lock-icon">🔒</div>
+            <div class="lock-text">RC Exercises Locked</div>
+            <div class="lock-sub" id="rc-lock-sub">Average WPM must reach 300 to unlock. Currently: 0 WPM</div>
+            <div class="progress-bar-wrap" style="width:80%; max-width:280px; margin-top:8px">
+              <div class="progress-bar cyan" id="rc-lock-bar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         QA
+    ═══════════════════════════════════════════════════ -->
+    <section id="section-qa" class="section">
+      <h1 class="section-title">QA</h1>
+      <p class="section-subtitle">Quantitative Aptitude — 2 hrs weekdays (30 min concept + 90 min practice), 3 hrs weekends</p>
+
+      <div class="tabs" id="qa-tabs">
+        <div class="tab active" data-tab="concept">🧠 Concept</div>
+        <div class="tab" data-tab="practice">📊 Practice</div>
+        <div class="tab" data-tab="chapters">📚 Chapters</div>
+        <div class="tab" data-tab="mental">⚡ Mental Maths</div>
+      </div>
+
+      <!-- Concept Tab -->
+      <div id="qa-tab-concept">
+        <div class="card mb-16">
+          <div class="card-title">Today's Concept Session (30 min)</div>
+          <div id="concept-done-banner" style="display:none" class="unlock-badge mb-12">✅ Concept session logged today</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Book</label>
+              <select id="concept-book" class="form-select">
+                <option value="">Select Book</option>
+                <option value="1">Book 1 — Numbers & Geometry</option>
+                <option value="2">Book 2 — Arithmetic</option>
+                <option value="3">Book 3 — Advanced Algebra</option>
+                <option value="4">Book 4 — Algebra Exercises</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Chapter</label>
+              <select id="concept-chapter" class="form-select">
+                <option value="">Select Book first</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notes (optional)</label>
+            <textarea id="concept-notes" class="form-textarea" placeholder="Key formulae, tricky concepts, things to remember..."></textarea>
+          </div>
+          <button class="btn btn-amber" id="concept-log-btn">Log Concept Session</button>
+        </div>
+
+        <!-- Recent concept sessions -->
+        <div class="card">
+          <div class="card-title">Recent Sessions</div>
+          <div id="concept-history">
+            <div class="empty-state">
+              <div class="es-icon">🧠</div>
+              <div class="es-text">No concept sessions logged. Rocky is waiting.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice Tab -->
+      <div id="qa-tab-practice" style="display:none">
+
+        <!-- Today's progress -->
+        <div class="card mb-16">
+          <div class="card-title">Today's Practice</div>
+          <div class="flex items-center gap-12 mb-16">
+            <div>
+              <div class="wpm-number amber" id="qa-today-count" style="font-size:42px">0</div>
+              <div class="stat-label">questions today</div>
+            </div>
+            <div style="flex:1">
+              <div class="flex justify-between mb-4">
+                <span class="form-label">Target: <span id="qa-daily-target">15</span> questions</span>
+                <span class="form-label" id="qa-pct">0%</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar amber" id="qa-prog-bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Chapter / Topic</label>
+              <input id="qa-prac-chapter" class="form-input" type="text" placeholder="e.g. Percentages">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Questions Solved</label>
+              <input id="qa-prac-count" class="form-input" type="number" placeholder="15" min="1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Difficulty</label>
+            <select id="qa-prac-diff" class="form-select">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <button class="btn btn-amber" id="qa-prac-btn">Log Practice</button>
+        </div>
+
+        <!-- Weekly chart -->
+        <div class="chart-wrap mb-16">
+          <div class="card-title">Questions This Week</div>
+          <canvas id="qa-chart"></canvas>
+        </div>
+
+        <!-- Log history -->
+        <div class="card">
+          <div class="card-title">Practice Log (Today)</div>
+          <div id="qa-prac-history">
+            <div class="empty-state">
+              <div class="es-icon">📐</div>
+              <div class="es-text">No practice logged today.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapters Tab -->
+      <div id="qa-tab-chapters" style="display:none">
+        <p class="section-subtitle" style="margin-bottom:12px">Tap a chapter to cycle: Not Started → In Progress → Complete → Revised</p>
+        <div class="chapter-grid" id="qa-chapter-grid"></div>
+      </div>
+
+      <!-- Mental Maths Tab -->
+      <div id="qa-tab-mental" style="display:none">
+        <div class="card mb-16">
+          <div class="card-title">Mental Maths Blitz ⚡</div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px">10 questions · 10 seconds each · Quick fire. No mercy.</p>
+          <div class="stats-row mb-16" style="grid-template-columns: repeat(3, 1fr)">
+            <div class="stat-card">
+              <div class="stat-value amber" id="mm-best">—</div>
+              <div class="stat-label">Best today</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value amber" id="mm-all-best">—</div>
+              <div class="stat-label">All-time best</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value amber" id="mm-sessions">0</div>
+              <div class="stat-label">Sessions today</div>
+            </div>
+          </div>
+          <button class="btn btn-amber btn-lg btn-full" id="mm-start-btn">⚡ Start Mental Maths</button>
+          <p style="font-size:11px; color:var(--text-dim); margin-top:8px; text-align:center">
+            Rocky says: "Mental math on commute. Brain does not know difference between gym and math."
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         DILR
+    ═══════════════════════════════════════════════════ -->
+    <section id="section-dilr" class="section">
+      <h1 class="section-title">DILR</h1>
+      <p class="section-subtitle">Data Interpretation & Logical Reasoning — 1 hr weekdays (2 sets), 2 hrs weekends (4 sets)</p>
+
+      <div class="tabs" id="dilr-tabs">
+        <div class="tab active" data-tab="sets">📊 Today's Sets</div>
+        <div class="tab" data-tab="chapters">📚 Chapters</div>
+      </div>
+
+      <!-- Sets Tab -->
+      <div id="dilr-tab-sets">
+        <div class="card mb-16">
+          <div class="flex justify-between items-center mb-12">
+            <div class="card-title" style="margin:0">Today's Sets</div>
+            <div class="stat-value green" style="font-size:24px">
+              <span id="dilr-today-count">0</span>/<span id="dilr-today-target">2</span>
+            </div>
+          </div>
+          <div class="progress-bar-wrap mb-16">
+            <div class="progress-bar green" id="dilr-prog-bar" style="width:0%"></div>
+          </div>
+
+          <!-- Log new set -->
+          <div class="card-title">Log a Set</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Chapter / Topic</label>
+              <input id="dilr-topic" class="form-input" type="text" placeholder="e.g. Linear Arrangement">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Time Taken (mins)</label>
+              <input id="dilr-time" class="form-input" type="number" placeholder="25" min="1">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Questions Attempted</label>
+              <input id="dilr-attempted" class="form-input" type="number" placeholder="4" min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Correct (optional)</label>
+              <input id="dilr-correct" class="form-input" type="number" placeholder="3" min="0">
+            </div>
+          </div>
+          <button class="btn btn-green" id="dilr-log-btn">Log Set</button>
+        </div>
+
+        <!-- Today's sets list -->
+        <div class="card">
+          <div class="card-title">Today's Logged Sets</div>
+          <div id="dilr-sets-list">
+            <div class="empty-state">
+              <div class="es-icon">🔢</div>
+              <div class="es-text">No sets logged today. Rocky is waiting. 2 sets. Minimum.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapters Tab -->
+      <div id="dilr-tab-chapters" style="display:none">
+        <p class="section-subtitle" style="margin-bottom:12px">Tap a chapter to cycle: Not Started → In Progress → Done</p>
+        <div id="dilr-chapter-grid"></div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         TRAVEL GAMES
+    ═══════════════════════════════════════════════════ -->
+    <section id="section-games" class="section">
+      <h1 class="section-title">Travel Games</h1>
+      <p class="section-subtitle">⚡ Quick-fire games for commute, gym rest, elevator. Tap anywhere, no typing.</p>
+
+      <div class="games-grid">
+        <div class="game-card" id="gc-mental" data-game="mental">
+          <div class="gc-icon">🔢</div>
+          <div class="gc-name">Mental Maths Blitz</div>
+          <div class="gc-desc">10 questions · 10s each. Multiplication, squares, percentages, shortcuts.</div>
+          <span class="gc-sub qa">QA</span>
+          <div class="gc-best" id="gc-mental-best">Best: —</div>
+        </div>
+        <div class="game-card" id="gc-word" data-game="word">
+          <div class="gc-icon">📚</div>
+          <div class="gc-name">Word Burst</div>
+          <div class="gc-desc">200+ CAT vocab words · 4 options · 8 seconds each. Build your word arsenal.</div>
+          <span class="gc-sub varc">VARC</span>
+          <div class="gc-best" id="gc-word-best">Best: —</div>
+        </div>
+        <div class="game-card" id="gc-odd" data-game="odd">
+          <div class="gc-icon">🎯</div>
+          <div class="gc-name">Odd One Out</div>
+          <div class="gc-desc">Find the pattern breaker · Number sequences, logic, grammar, vocab.</div>
+          <span class="gc-sub dilr">DILR</span>
+          <div class="gc-best" id="gc-odd-best">Best: —</div>
+        </div>
+        <div class="game-card" id="gc-formula" data-game="formula">
+          <div class="gc-icon">📐</div>
+          <div class="gc-name">Formula Flash</div>
+          <div class="gc-desc">40+ QA formulae · Self-paced · Perfect for metro/commute revision.</div>
+          <span class="gc-sub qa">QA</span>
+          <div class="gc-best" id="gc-formula-best">Best: —</div>
+        </div>
+        <div class="game-card" id="gc-rapid" data-game="rapid">
+          <div class="gc-icon">🚀</div>
+          <div class="gc-name">CAT Rapid Fire</div>
+          <div class="gc-desc">Mixed QA + VARC + DILR · 15 seconds each · All 3 subjects.</div>
+          <span class="gc-sub mixed">Mixed</span>
+          <div class="gc-best" id="gc-rapid-best">Best: —</div>
+        </div>
+      </div>
+
+      <!-- Recent scores -->
+      <div class="card">
+        <div class="card-title">Today's Game Activity</div>
+        <div id="games-today-activity">
+          <div class="empty-state">
+            <div class="es-icon">⚡</div>
+            <div class="es-text">No games played today. Rocky notes: brain training is also training.</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         WEEKEND
+    ═══════════════════════════════════════════════════ -->
+    <section id="section-weekend" class="section">
+      <h1 class="section-title">Weekend Plan</h1>
+      <p class="section-subtitle">Extra hour per subject · Test papers · Handouts review</p>
+
+      <!-- Weekend hero -->
+      <div class="weekend-hero mb-20">
+        <div class="flex items-center justify-between mb-12">
+          <div>
+            <div style="font-size:22px; font-weight:900; color:var(--red)">Weekend Protocol</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:4px">+1 hour every subject. Favorable conditions.</div>
+          </div>
+          <div style="font-size:32px">🎯</div>
+        </div>
+        <div class="weekend-extra">
+          <div class="extra-item">
+            <div class="ei-label">VARC</div>
+            <div class="ei-time" style="color:var(--violet)">2 hrs</div>
+            <div class="ei-plus">+1 hr</div>
+          </div>
+          <div class="extra-item">
+            <div class="ei-label">QA</div>
+            <div class="ei-time" style="color:var(--amber)">3 hrs</div>
+            <div class="ei-plus">+1 hr</div>
+          </div>
+          <div class="extra-item">
+            <div class="ei-label">DILR</div>
+            <div class="ei-time" style="color:var(--green)">2 hrs</div>
+            <div class="ei-plus">+1 hr · 4 sets</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Papers -->
+      <div class="card mb-20">
+        <div class="card-title">Test Papers</div>
+        <div class="form-row mb-12">
+          <div class="form-group">
+            <label class="form-label">Test Name</label>
+            <input id="tp-name" class="form-input" type="text" placeholder="e.g. TIME Mock 1 / IIM Indore 2024">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date Attempted</label>
+            <input id="tp-date" class="form-input" type="date">
+          </div>
+        </div>
+        <div class="form-row mb-12">
+          <div class="form-group">
+            <label class="form-label">Score</label>
+            <input id="tp-score" class="form-input" type="number" placeholder="148">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Out of</label>
+            <input id="tp-total" class="form-input" type="number" placeholder="300" value="300">
+          </div>
+        </div>
+        <div class="form-group mb-12">
+          <label class="form-label">Notes</label>
+          <textarea id="tp-notes" class="form-textarea" placeholder="Weak areas, time issues, things to work on..."></textarea>
+        </div>
+        <button class="btn btn-danger" style="background:rgba(248,113,113,0.15); border-color:var(--red); color:var(--red)" id="tp-add-btn">Add Test Paper</button>
+
+        <div class="mt-16" id="tp-list">
+          <div class="empty-state">
+            <div class="es-icon">📋</div>
+            <div class="es-text">No test papers logged yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Handouts -->
+      <div class="card">
+        <div class="card-title">Handouts Review</div>
+        <div class="form-row mb-12">
+          <div class="form-group">
+            <label class="form-label">Handout / Topic</label>
+            <input id="ho-topic" class="form-input" type="text" placeholder="e.g. Geometry shortcuts handout">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input id="ho-date" class="form-input" type="date">
+          </div>
+        </div>
+        <div class="form-group mb-12">
+          <label class="form-label">Notes</label>
+          <input id="ho-notes" class="form-input" type="text" placeholder="Brief notes...">
+        </div>
+        <button class="btn btn-ghost btn-sm" id="ho-add-btn">+ Add Handout</button>
+
+        <div class="mt-16" id="ho-list">
+          <div class="empty-state">
+            <div class="es-icon">📄</div>
+            <div class="es-text">No handouts logged yet.</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main><!-- #main -->
+
+  <!-- ── BOTTOM NAV (mobile) ── -->
+  <nav id="bottom-nav">
+    <div class="bottom-nav-inner">
+      <div class="bottom-nav-item active" data-section="dashboard">
+        <span class="b-icon">🏠</span>
+        <span>Home</span>
+      </div>
+      <div class="bottom-nav-item" data-section="varc">
+        <span class="b-icon">📖</span>
+        <span>VARC</span>
+      </div>
+      <div class="bottom-nav-item" data-section="qa">
+        <span class="b-icon">📐</span>
+        <span>QA</span>
+      </div>
+      <div class="bottom-nav-item" data-section="dilr">
+        <span class="b-icon">🔢</span>
+        <span>DILR</span>
+      </div>
+      <div class="bottom-nav-item" data-section="games">
+        <span class="b-icon">⚡</span>
+        <span>Games</span>
+      </div>
+      <div class="bottom-nav-item" data-section="weekend">
+        <span class="b-icon">📋</span>
+        <span>Weekend</span>
+      </div>
+    </div>
+  </nav>
+
+</div><!-- #app -->
+
+<!-- ── GAME ARENA (full-screen overlay) ── -->
+<div id="game-arena">
+  <div class="game-header">
+    <span class="gh-title" id="ga-title">Game</span>
+    <span class="gh-score" id="ga-score">0 / 10</span>
+    <button class="btn btn-ghost btn-sm" id="ga-close">✕ Exit</button>
+  </div>
+  <div class="game-progress-bar">
+    <div class="game-progress-fill" id="ga-prog" style="width:0%"></div>
+  </div>
+  <div class="game-body" id="ga-body">
+    <!-- Populated by games.js -->
+  </div>
+</div>
+
+<!-- ── TOAST CONTAINER ── -->
+<div id="toast-container"></div>
+
+<!-- ── SCRIPTS ── -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/varc.js"></script>
+<script src="js/qa.js"></script>
+<script src="js/dilr.js"></script>
+<script src="js/games.js"></script>
+<script src="js/weekend.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // Register service worker for PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>
